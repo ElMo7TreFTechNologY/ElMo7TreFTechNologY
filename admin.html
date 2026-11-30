@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071426">
+  <title>لوحة إدارة المحترف تكنولوجي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <style>
+    :root{--navy:#071426;--navy2:#0d2038;--gold:#d8b45b;--gold2:#f2d98e;--ink:#172338;--muted:#718096;--line:#e7ebf1;--paper:#f4f6fa;--white:#fff;--green:#16845b;--red:#c74444;--shadow:0 16px 45px rgba(8,25,48,.09)}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);font-family:'Cairo',sans-serif;color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+    .topbar{background:linear-gradient(120deg,#061224,#102944);color:#fff;padding:22px clamp(16px,4vw,54px);display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:2px solid var(--gold)}
+    .brand{display:flex;align-items:center;gap:14px}.brand-mark{width:48px;height:48px;border:1px solid var(--gold);border-radius:14px;display:grid;place-items:center;color:var(--gold2);font-weight:900;font-size:22px;background:#ffffff0b}.brand h1{font-size:19px;margin:0;font-weight:900}.brand p{margin:2px 0 0;color:#c6d0dd;font-size:12px}.top-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.btn{border:0;border-radius:11px;padding:10px 16px;font-weight:800;transition:.2s}.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#172338}.btn-outline{background:#ffffff12;color:#fff;border:1px solid #ffffff35}.btn-light{background:#edf1f6;color:#26364c}.btn:hover{transform:translateY(-1px);filter:brightness(1.04)}
+    .wrap{max-width:1440px;margin:auto;padding:28px clamp(14px,3vw,38px) 55px}.welcome{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px}.welcome h2{margin:0;font-size:25px;font-weight:900;color:var(--navy)}.welcome p{margin:4px 0 0;color:var(--muted);font-size:13px}.live{font-size:12px;color:var(--green);font-weight:800;background:#e5f5ee;padding:7px 12px;border-radius:30px}
+    .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:22px}.stat{background:#fff;border:1px solid var(--line);border-radius:17px;padding:18px 19px;box-shadow:0 5px 20px #10233b08;position:relative;overflow:hidden}.stat:after{content:'';position:absolute;inset:auto -18px -35px auto;width:95px;height:95px;border-radius:50%;background:#d8b45b18}.stat-label{font-size:12px;color:var(--muted);font-weight:700}.stat-value{font-size:30px;line-height:1.4;font-weight:900;color:var(--navy);margin-top:4px}.stat-note{font-size:11px;color:#8995a6}
+    .panel{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}.tabs{display:flex;gap:5px;padding:12px 15px;border-bottom:1px solid var(--line);background:#fbfcfe;flex-wrap:wrap}.tab{border:0;background:transparent;color:#65748a;padding:10px 17px;border-radius:10px;font-weight:800}.tab.active{background:var(--navy);color:#fff}.toolbar{padding:17px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.toolbar h3{margin:0;color:var(--navy);font-size:17px}.filters{display:flex;gap:8px;flex-wrap:wrap;flex:1;justify-content:flex-start}.field{border:1px solid #dce2ea;background:#fff;border-radius:10px;padding:9px 12px;min-height:42px;color:#26364c;outline:none}.field:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d8b45b22}.search{min-width:min(270px,100%)}
+    .table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:850px}th,td{text-align:right;padding:13px 15px;border-top:1px solid #edf0f4;font-size:12px;vertical-align:middle}th{background:#f8fafc;color:#64748b;font-weight:800;white-space:nowrap}td{color:#26364c}tbody tr:hover{background:#fcfdff}.muted{color:#8995a6}.name{font-weight:800;color:var(--navy)}.sub{display:block;color:#8b97a8;font-size:11px;margin-top:2px}.pill{display:inline-block;padding:5px 9px;border-radius:30px;font-size:10px;font-weight:800;white-space:nowrap}.s-new{background:#e9f1ff;color:#3563a7}.s-inspecting{background:#fff3d9;color:#986d13}.s-repairing{background:#f0eaff;color:#7150a7}.s-ready{background:#e3f6ef;color:#16845b}.s-delivered{background:#e9edf2;color:#526174}.s-cancelled{background:#ffebeb;color:#b53b3b}.u-normal{background:#edf1f5;color:#5e6c7e}.u-urgent{background:#fff0d8;color:#a36a10}.u-emergency{background:#ffe7e7;color:#b43d3d}.status-select{padding:6px 8px;border:1px solid #dce2ea;border-radius:8px;background:#fff;font-size:11px;max-width:145px}.empty{padding:40px;text-align:center;color:#8995a6}.notice{padding:12px 15px;margin:0 17px 14px;border-radius:10px;font-size:12px;display:none}.notice.error{display:block;background:#fff0f0;color:#a52d2d}.notice.success{display:block;background:#e9f7f0;color:#14734f}
+    .login-shell{min-height:calc(100vh - 92px);display:grid;place-items:center;padding:30px 15px}.login-card{width:min(440px,100%);background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:30px}.login-card h2{margin:0;color:var(--navy);font-size:23px}.login-card p{margin:6px 0 22px;color:var(--muted);font-size:13px}.login-card label{display:block;font-size:12px;font-weight:800;margin:13px 0 6px}.login-card input{width:100%;padding:12px;border:1px solid #dce2ea;border-radius:10px;outline:none}.login-card input:focus{border-color:var(--gold)}.login-card .btn{width:100%;margin-top:18px;padding:12px}.login-alert{font-size:12px;color:var(--red);margin-top:12px;min-height:20px}.foot{text-align:center;color:#9aa5b4;font-size:11px;padding:20px}
+
+    .profile-modal{position:fixed;inset:0;background:#071426b8;z-index:1000;display:grid;place-items:center;padding:18px;overflow:auto}.profile-card{width:min(980px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:20px;box-shadow:0 24px 80px #0005}.profile-head{position:sticky;top:0;z-index:2;background:linear-gradient(120deg,#071426,#102944);color:#fff;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid var(--gold)}.profile-head h3{margin:0;font-size:19px}.profile-head p{margin:3px 0 0;color:#c7d1df;font-size:12px}.profile-close{border:1px solid #ffffff55;background:#ffffff12;color:#fff;border-radius:10px;padding:8px 12px;font-weight:800}.profile-content{padding:20px}.profile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:20px}.profile-item{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fbfcfe;min-width:0}.profile-item span{display:block;color:var(--muted);font-size:11px;font-weight:700;margin-bottom:4px}.profile-item strong{display:block;color:var(--navy);font-size:13px;overflow-wrap:anywhere}.profile-section-title{font-size:16px;color:var(--navy);font-weight:900;margin:18px 0 10px}.profile-history{overflow:auto;border:1px solid var(--line);border-radius:12px}.profile-history table{min-width:760px}.profile-history th,.profile-history td{padding:11px 12px}.profile-btn{border:1px solid #d8b45b;background:#fff9e9;color:#745512;border-radius:8px;padding:6px 10px;font-size:11px;font-weight:800;white-space:nowrap}.profile-btn:hover{background:#f8edcf}.profile-empty{padding:25px;text-align:center;color:var(--muted);font-size:13px}
+    .manage-btn{border:1px solid #d8b45b;background:#fff9e9;color:#745512;border-radius:8px;padding:7px 11px;font-size:11px;font-weight:800;white-space:nowrap}.manage-btn:hover{background:#f8edcf}
+    .request-modal{position:fixed;inset:0;background:#071426b8;z-index:1100;display:grid;place-items:center;padding:18px;overflow:auto}.request-card{width:min(720px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:20px;box-shadow:0 24px 80px #0005}.request-content{padding:20px}.request-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.request-field label{display:block;font-size:12px;font-weight:800;color:#42516a;margin:0 0 6px}.request-field input,.request-field textarea{width:100%;border:1px solid #dce2ea;border-radius:10px;padding:11px;font:inherit;outline:none}.request-field textarea{min-height:95px;resize:vertical}.request-field input:focus,.request-field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d8b45b22}.request-actions{display:flex;gap:9px;justify-content:flex-start;margin-top:16px;flex-wrap:wrap}.request-info{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:15px;font-size:12px;line-height:1.9}.request-info strong{color:var(--navy)}.request-alert{font-size:12px;margin-top:10px;min-height:18px;color:var(--red)}
+    @media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.topbar{align-items:flex-start}.brand h1{font-size:15px}.brand-mark{width:42px;height:42px}.top-actions .btn{padding:8px 10px;font-size:11px}.welcome{align-items:flex-start;flex-direction:column}.welcome h2{font-size:21px}.stats{gap:9px}.stat{padding:13px}.stat-value{font-size:25px}.toolbar{align-items:stretch}.filters{width:100%}.search{min-width:100%;width:100%}.filters select{flex:1}.login-card{padding:23px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">م</div><div><h1>المحترف تكنولوجي</h1><p>لوحة إدارة الصيانة والعملاء</p></div></div>
+    <div class="top-actions"><span id="adminName" class="hidden" style="font-size:12px;color:#e7edf5"></span><button id="refreshBtn" class="btn btn-outline hidden" type="button">تحديث البيانات ↻</button><button id="logoutBtn" class="btn btn-gold hidden" type="button">تسجيل الخروج</button></div>
+  </header>
+
+  <main id="loginView" class="login-shell">
+    <section class="login-card">
+      <h2>دخول مدير النظام</h2><p>سجّل الدخول بالبريد الإلكتروني وكلمة المرور الخاصة بحساب المدير.</p>
+      <form id="loginForm"><label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" required placeholder="name@example.com"><label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" required placeholder="أدخل كلمة المرور"><button id="loginBtn" class="btn btn-gold" type="submit">تسجيل الدخول</button><div id="loginAlert" class="login-alert" role="alert"></div></form>
+    </section>
+  </main>
+
+  <main id="dashboardView" class="wrap hidden">
+    <div class="welcome"><div><h2>مرحبًا بك في لوحة التحكم</h2><p>متابعة طلبات الصيانة وإدارة بيانات العملاء من مكان واحد.</p></div><span class="live">● اتصال آمن بقاعدة البيانات</span></div>
+    <section class="stats">
+      <article class="stat"><div class="stat-label">إجمالي طلبات الصيانة</div><div id="totalRequests" class="stat-value">—</div><div class="stat-note">كل الطلبات المسجلة</div></article>
+      <article class="stat"><div class="stat-label">طلبات جديدة</div><div id="newRequests" class="stat-value">—</div><div class="stat-note">تحتاج إلى متابعة</div></article>
+      <article class="stat"><div class="stat-label">جاري الإصلاح</div><div id="repairRequests" class="stat-value">—</div><div class="stat-note">قيد تنفيذ الصيانة</div></article>
+      <article class="stat"><div class="stat-label">إجمالي العملاء</div><div id="totalCustomers" class="stat-value">—</div><div class="stat-note">عملاء مسجلون تلقائيًا</div></article>
+    </section>
+    <section class="panel">
+      <nav class="tabs"><button class="tab active" data-tab="requests" type="button">طلبات الصيانة</button><button class="tab" data-tab="customers" type="button">العملاء</button></nav>
+      <div class="toolbar"><h3 id="sectionTitle">طلبات الصيانة</h3><div class="filters"><input id="searchInput" class="field search" type="search" placeholder="ابحث بالاسم أو رقم الهاتف أو الجهاز..."><select id="statusFilter" class="field"><option value="all">كل الحالات</option><option value="new">طلب جديد</option><option value="inspecting">جاري الفحص</option><option value="repairing">جاري الإصلاح</option><option value="ready">جاهز للاستلام</option><option value="delivered">تم التسليم</option><option value="cancelled">ملغي</option></select><button id="exportBtn" class="btn btn-gold" type="button">تصدير Excel</button></div></div>
+      <div id="notice" class="notice" role="status"></div>
+      <div id="requestsPanel" class="table-wrap"><table><thead><tr><th>العميل</th><th>رقم الهاتف</th><th>الجهاز</th><th>العطل</th><th>الأولوية</th><th>تاريخ الطلب</th><th>حالة الطلب</th><th>إدارة</th></tr></thead><tbody id="requestsBody"><tr><td colspan="8" class="empty">جاري تحميل البيانات...</td></tr></tbody></table></div>
+      <div id="customersPanel" class="table-wrap hidden"><table><thead><tr><th>اسم العميل</th><th>رقم الهاتف</th><th>البريد الإلكتروني</th><th>العنوان</th><th>عدد الطلبات</th><th>تاريخ التسجيل</th><th>ملف العميل</th></tr></thead><tbody id="customersBody"></tbody></table></div>
+    </section>
+    <div id="customerProfileModal" class="profile-modal hidden" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+      <section class="profile-card">
+        <header class="profile-head"><div><h3 id="profileTitle">ملف العميل</h3><p>البيانات الشخصية وسجل طلبات الصيانة</p></div><button id="closeProfileBtn" class="profile-close" type="button">إغلاق ✕</button></header>
+        <div class="profile-content">
+          <div class="profile-grid" id="profileDetails"></div>
+          <h4 class="profile-section-title">سجل طلبات الصيانة</h4>
+          <div class="profile-history"><table><thead><tr><th>تاريخ الطلب</th><th>الجهاز</th><th>العطل</th><th>الأولوية</th><th>الحالة</th><th>التفاصيل</th><th>تكلفة الإصلاح</th><th>ملاحظات الفني</th><th>قطع الغيار</th></tr></thead><tbody id="profileRequestsBody"></tbody></table></div>
+        </div>
+      </section>
+    </div>
+    <div id="requestModal" class="request-modal hidden" role="dialog" aria-modal="true" aria-labelledby="requestModalTitle">
+      <section class="request-card">
+        <header class="profile-head"><div><h3 id="requestModalTitle">إدارة طلب الصيانة</h3><p>تسجيل تكلفة الإصلاح وملاحظات الفني وقطع الغيار</p></div><button id="closeRequestBtn" class="profile-close" type="button">إغلاق ✕</button></header>
+        <div class="request-content">
+          <div id="requestSummary" class="request-info"></div>
+          <form id="requestEditForm">
+            <div class="request-grid">
+              <div class="request-field"><label for="repairCost">تكلفة الإصلاح (جنيه مصري)</label><input id="repairCost" type="number" min="0" step="0.01" placeholder="مثال: 250"></div>
+              <div class="request-field"><label for="partsUsed">قطع الغيار المستخدمة</label><textarea id="partsUsed" placeholder="اكتب قطع الغيار المستخدمة..."></textarea></div>
+              <div class="request-field" style="grid-column:1/-1"><label for="technicianNotes">ملاحظات الفني</label><textarea id="technicianNotes" placeholder="اكتب نتيجة الفحص أو تفاصيل الإصلاح..."></textarea></div>
+            </div>
+            <div class="request-actions"><button id="saveRequestBtn" class="btn btn-gold" type="submit">حفظ بيانات الإصلاح</button><button id="cancelRequestBtn" class="btn btn-light" type="button">إلغاء</button></div>
+            <div id="requestAlert" class="request-alert" role="alert"></div>
+          </form>
+        </div>
+      </section>
+    </div>
+    <div class="foot">المحترف تكنولوجي © <span id="year"></span> — لوحة الإدارة مخصصة لمدير النظام فقط</div>
+  </main>
+
+<script>
+(() => {
+  'use strict';
+  const SUPABASE_URL = 'https://pjtawzjiglhephhotoju.supabase.co';
+  // المفتاح العام anon مخصص للاستخدام في المتصفح، والحماية الفعلية من خلال RLS في قاعدة البيانات.
+  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBqdGF3emppZ2xoZXBoaG90b2p1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5MDE0NzcsImV4cCI6MjExMTQ3NzQ3N30.sisHOxbmzyiceuDMpQOyHuzdKXqTlrg7ix1ZA0z9s68';
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+  const $ = id => document.getElementById(id);
+  const state = {tab:'requests',requests:[],customers:[],logs:[]};
+  const STATUS = {new:'طلب جديد',inspecting:'جاري الفحص',repairing:'جاري الإصلاح',ready:'جاهز للاستلام',delivered:'تم التسليم',cancelled:'ملغي'};
+  const URGENCY = {normal:'عادي',urgent:'عاجل',emergency:'طارئ'};
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const date = value => value ? new Intl.DateTimeFormat('ar-EG',{dateStyle:'medium',timeStyle:'short'}).format(new Date(value)) : '—';
+  const showNotice = (message,type='success') => {const el=$('notice');el.textContent=message;el.className='notice '+type;setTimeout(()=>{el.className='notice';},5000);};
+  const showLoginError = message => {$('loginAlert').textContent=message;};
+  function setLoggedInUI(user,displayName='مدير النظام'){$('loginView').classList.add('hidden');$('dashboardView').classList.remove('hidden');$('logoutBtn').classList.remove('hidden');$('refreshBtn').classList.remove('hidden');$('adminName').classList.remove('hidden');$('adminName').textContent='مرحبًا، '+displayName;$('year').textContent=new Date().getFullYear();}
+  function setLoggedOutUI(){$('dashboardView').classList.add('hidden');$('loginView').classList.remove('hidden');$('logoutBtn').classList.add('hidden');$('refreshBtn').classList.add('hidden');$('adminName').classList.add('hidden');}
+  async function verifyAdmin(user){
+    if(!user || user.app_metadata?.role !== 'admin') throw new Error('هذا الحساب غير مصرح له بدخول لوحة الإدارة.');
+    const {data,error}=await db.from('admin_profiles').select('display_name').eq('user_id',user.id).maybeSingle();
+    if(error) throw new Error('تعذر التحقق من ملف المدير: '+error.message);
+    if(!data) throw new Error('لم يتم العثور على ملف مدير مرتبط بهذا الحساب.');
+    return data.display_name || user.email || 'مدير النظام';
+  }
+  async function loadDashboard(){
+    $('requestsBody').innerHTML='<tr><td colspan="8" class="empty">جاري تحميل البيانات...</td></tr>';
+    const [reqRes,custRes,logsRes]=await Promise.all([
+      db.from('maintenance_requests').select('id,customer_id,device_type,fault_type,urgency,status,details,repair_cost,technician_notes,parts_used,created_at,updated_at,customers!maintenance_requests_customer_id_fkey(id,full_name,phone,email,address)').order('created_at',{ascending:false}),
+      db.from('customers').select('id,full_name,phone,email,address,created_at').order('created_at',{ascending:false}),
+      db.from('activity_logs').select('id,action,target_type,target_id,created_at').order('created_at',{ascending:false}).limit(20)
+    ]);
+    if(reqRes.error) throw new Error('تعذر تحميل طلبات الصيانة: '+reqRes.error.message);
+    if(custRes.error) throw new Error('تعذر تحميل العملاء: '+custRes.error.message);
+    state.requests=reqRes.data||[];state.customers=custRes.data||[];state.logs=logsRes.error?[]:(logsRes.data||[]);
+    $('totalRequests').textContent=state.requests.length;$('newRequests').textContent=state.requests.filter(x=>x.status==='new').length;$('repairRequests').textContent=state.requests.filter(x=>x.status==='repairing').length;$('totalCustomers').textContent=state.customers.length;
+    render();
+  }
+  function renderRequests(){
+    const q=$('searchInput').value.trim().toLowerCase(),filter=$('statusFilter').value;
+    const rows=state.requests.filter(r=>{const c=r.customers||{};const hay=[c.full_name,c.phone,r.device_type,r.fault_type,r.details].join(' ').toLowerCase();return(!q||hay.includes(q))&&(filter==='all'||r.status===filter);});
+    $('requestsBody').innerHTML=rows.length?rows.map(r=>{const c=r.customers||{};return `<tr><td><span class="name">${esc(c.full_name||'عميل غير معروف')}</span><span class="sub">${esc(c.address||'')}</span></td><td dir="ltr">${esc(c.phone||'—')}</td><td>${esc(r.device_type||'—')}</td><td>${esc(r.fault_type||'—')}<span class="sub">${esc(r.details||'')}</span></td><td><span class="pill u-${esc(r.urgency)}">${esc(URGENCY[r.urgency]||r.urgency||'—')}</span></td><td>${date(r.created_at)}</td><td><select class="status-select" data-request-id="${esc(r.id)}" aria-label="تغيير حالة الطلب">${Object.entries(STATUS).map(([v,l])=>`<option value="${v}" ${r.status===v?'selected':''}>${l}</option>`).join('')}</select><span class="sub"><span class="pill s-${esc(r.status)}">${esc(STATUS[r.status]||r.status)}</span></span></td><td><button class="manage-btn" type="button" data-request-manage="${esc(r.id)}">تفاصيل / إدارة</button></td></tr>`;}).join(''):'<tr><td colspan="8" class="empty">لا توجد طلبات مطابقة للبحث.</td></tr>';
+    document.querySelectorAll('[data-request-id]').forEach(sel=>sel.addEventListener('change',()=>updateStatus(sel.dataset.requestId,sel.value,sel)));
+    document.querySelectorAll('[data-request-manage]').forEach(btn=>btn.addEventListener('click',()=>openRequestEditor(btn.dataset.requestManage)));
+  }
+  function renderCustomers(){
+    const q=$('searchInput').value.trim().toLowerCase();
+    const rows=state.customers.filter(c=>[c.full_name,c.phone,c.email,c.address].join(' ').toLowerCase().includes(q));
+    $('customersBody').innerHTML=rows.length?rows.map(c=>{const count=state.requests.filter(r=>r.customer_id===c.id).length;return `<tr><td class="name">${esc(c.full_name||'—')}</td><td dir="ltr">${esc(c.phone||'—')}</td><td>${esc(c.email||'—')}</td><td>${esc(c.address||'—')}</td><td>${count}</td><td>${date(c.created_at)}</td><td><button class="profile-btn" type="button" data-customer-profile="${esc(c.id)}">عرض الملف</button></td></tr>`;}).join(''):'<tr><td colspan="7" class="empty">لا توجد بيانات عملاء مطابقة.</td></tr>';
+    document.querySelectorAll('[data-customer-profile]').forEach(btn=>btn.addEventListener('click',()=>openCustomerProfile(btn.dataset.customerProfile)));
+  }
+  function openCustomerProfile(customerId){
+    const c=state.customers.find(x=>x.id===customerId);
+    if(!c)return;
+    const requests=state.requests.filter(r=>r.customer_id===customerId).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+    $('profileTitle').textContent='ملف العميل: '+(c.full_name||'بدون اسم');
+    const fields=[['اسم العميل',c.full_name],['رقم الهاتف',c.phone],['البريد الإلكتروني',c.email],['العنوان',c.address],['تاريخ التسجيل',date(c.created_at)],['إجمالي طلبات الصيانة',String(requests.length)]];
+    $('profileDetails').innerHTML=fields.map(([label,value])=>`<div class="profile-item"><span>${esc(label)}</span><strong>${esc(value||'—')}</strong></div>`).join('');
+    $('profileRequestsBody').innerHTML=requests.length?requests.map(r=>`<tr><td>${date(r.created_at)}</td><td>${esc(r.device_type||'—')}</td><td>${esc(r.fault_type||'—')}</td><td><span class="pill u-${esc(r.urgency)}">${esc(URGENCY[r.urgency]||r.urgency||'—')}</span></td><td><span class="pill s-${esc(r.status)}">${esc(STATUS[r.status]||r.status||'—')}</span></td><td>${esc(r.details||'—')}</td><td>${r.repair_cost===null||r.repair_cost===undefined?'—':esc(r.repair_cost)+' جنيه'}</td><td>${esc(r.technician_notes||'—')}</td><td>${esc(r.parts_used||'—')}</td></tr>`).join(''):'<tr><td colspan="9" class="profile-empty">لا توجد طلبات صيانة مسجلة لهذا العميل حتى الآن.</td></tr>';
+    $('customerProfileModal').classList.remove('hidden');
+  }
+  let editingRequestId=null;
+  function openRequestEditor(id){
+    const r=state.requests.find(x=>x.id===id);if(!r)return;editingRequestId=id;const c=r.customers||{};
+    $('requestSummary').innerHTML=`<strong>العميل:</strong> ${esc(c.full_name||'—')} &nbsp; | &nbsp; <strong>الهاتف:</strong> ${esc(c.phone||'—')}<br><strong>الجهاز:</strong> ${esc(r.device_type||'—')} &nbsp; | &nbsp; <strong>العطل:</strong> ${esc(r.fault_type||'—')}<br><strong>تاريخ الطلب:</strong> ${date(r.created_at)}`;
+    $('repairCost').value=r.repair_cost??'';$('technicianNotes').value=r.technician_notes||'';$('partsUsed').value=r.parts_used||'';$('requestAlert').textContent='';$('requestModal').classList.remove('hidden');
+  }
+  function closeRequestEditor(){$('requestModal').classList.add('hidden');editingRequestId=null;}
+  async function saveRequestDetails(e){
+    e.preventDefault();if(!editingRequestId)return;const raw=$('repairCost').value.trim();const cost=raw===''?null:Number(raw);
+    if(cost!==null&&(!Number.isFinite(cost)||cost<0)){$('requestAlert').textContent='يرجى إدخال تكلفة صحيحة لا تقل عن صفر.';return;}
+    const btn=$('saveRequestBtn');btn.disabled=true;btn.textContent='جارٍ الحفظ...';$('requestAlert').textContent='';
+    const payload={repair_cost:cost,technician_notes:$('technicianNotes').value.trim()||null,parts_used:$('partsUsed').value.trim()||null,updated_at:new Date().toISOString()};
+    const {error}=await db.from('maintenance_requests').update(payload).eq('id',editingRequestId);
+    btn.disabled=false;btn.textContent='حفظ بيانات الإصلاح';
+    if(error){$('requestAlert').textContent='تعذر حفظ البيانات: '+error.message;return;}
+    const item=state.requests.find(x=>x.id===editingRequestId);if(item)Object.assign(item,payload);closeRequestEditor();render();showNotice('تم حفظ بيانات الإصلاح بنجاح.');
+  }
+  function closeCustomerProfile(){$('customerProfileModal').classList.add('hidden');}
+  function render(){if(state.tab==='requests')renderRequests();else renderCustomers();}
+  async function updateStatus(id,status,select){
+    select.disabled=true;
+    const {error}=await db.from('maintenance_requests').update({status,updated_at:new Date().toISOString()}).eq('id',id);
+    select.disabled=false;
+    if(error){showNotice('لم يتم تحديث الحالة: '+error.message,'error');const old=state.requests.find(r=>r.id===id);if(old)select.value=old.status;return;}
+    const item=state.requests.find(r=>r.id===id);if(item){item.status=status;item.updated_at=new Date().toISOString();}
+    $('newRequests').textContent=state.requests.filter(x=>x.status==='new').length;$('repairRequests').textContent=state.requests.filter(x=>x.status==='repairing').length;
+    showNotice('تم تحديث حالة طلب الصيانة بنجاح.');render();
+  }
+  function setTab(tab){state.tab=tab;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));$('requestsPanel').classList.toggle('hidden',tab!=='requests');$('customersPanel').classList.toggle('hidden',tab!=='customers');$('statusFilter').classList.toggle('hidden',tab!=='requests');$('sectionTitle').textContent=tab==='requests'?'طلبات الصيانة':'قائمة العملاء';$('exportBtn').textContent=tab==='requests'?'تصدير طلبات Excel':'تصدير العملاء Excel';render();}
+  function exportExcel(){
+    if(!window.XLSX){showNotice('تعذر تحميل أداة Excel. تحقق من اتصال الإنترنت ثم أعد المحاولة.','error');return;}
+    let data,name;
+    if(state.tab==='requests'){
+      data=state.requests.map(r=>{const c=r.customers||{};return {'اسم العميل':c.full_name||'','رقم الهاتف':c.phone||'','البريد الإلكتروني':c.email||'','العنوان':c.address||'','الجهاز':r.device_type||'','نوع العطل':r.fault_type||'','الأولوية':URGENCY[r.urgency]||r.urgency||'','الحالة':STATUS[r.status]||r.status||'','تفاصيل الطلب':r.details||'','تكلفة الإصلاح (جنيه)':r.repair_cost??'','ملاحظات الفني':r.technician_notes||'','قطع الغيار المستخدمة':r.parts_used||'','تاريخ الطلب':date(r.created_at)};});name='طلبات_الصيانة';
+    }else{
+      data=state.customers.map(c=>({'اسم العميل':c.full_name||'','رقم الهاتف':c.phone||'','البريد الإلكتروني':c.email||'','العنوان':c.address||'','عدد الطلبات':state.requests.filter(r=>r.customer_id===c.id).length,'تاريخ التسجيل':date(c.created_at)}));name='العملاء';
+    }
+    const ws=XLSX.utils.json_to_sheet(data);ws['!cols']=Object.keys(data[0]||{'بيانات':' '}).map(k=>({wch:Math.max(16,k.length+5)}));const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,state.tab==='requests'?'طلبات الصيانة':'العملاء');XLSX.writeFile(wb,name+'_'+new Date().toISOString().slice(0,10)+'.xlsx');
+  }
+  $('loginForm').addEventListener('submit',async e=>{e.preventDefault();showLoginError('');const btn=$('loginBtn');btn.disabled=true;btn.textContent='جارٍ التحقق...';try{const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;const display=await verifyAdmin(data.user);setLoggedInUI(data.user,display);await loadDashboard();}catch(err){await db.auth.signOut();setLoggedOutUI();showLoginError(err.message||'تعذر تسجيل الدخول. راجع البريد وكلمة المرور.');}finally{btn.disabled=false;btn.textContent='تسجيل الدخول';}});
+  $('logoutBtn').addEventListener('click',async()=>{await db.auth.signOut();setLoggedOutUI();$('password').value='';});
+  $('refreshBtn').addEventListener('click',async()=>{try{await loadDashboard();showNotice('تم تحديث البيانات.');}catch(e){showNotice(e.message,'error');}});
+  $('searchInput').addEventListener('input',render);$('statusFilter').addEventListener('change',render);$('exportBtn').addEventListener('click',exportExcel);
+  $('closeProfileBtn').addEventListener('click',closeCustomerProfile);$('customerProfileModal').addEventListener('click',e=>{if(e.target.id==='customerProfileModal')closeCustomerProfile();});
+  $('requestEditForm').addEventListener('submit',saveRequestDetails);$('closeRequestBtn').addEventListener('click',closeRequestEditor);$('cancelRequestBtn').addEventListener('click',closeRequestEditor);$('requestModal').addEventListener('click',e=>{if(e.target.id==='requestModal')closeRequestEditor();});document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeCustomerProfile();closeRequestEditor();}});
+  document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
+  db.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT')setLoggedOutUI();});
+  (async()=>{const {data:{session}}=await db.auth.getSession();if(session?.user){try{const display=await verifyAdmin(session.user);setLoggedInUI(session.user,display);await loadDashboard();}catch(e){await db.auth.signOut();setLoggedOutUI();showLoginError(e.message);}}})();
+})();
+</script>
+</body>
+</html>
