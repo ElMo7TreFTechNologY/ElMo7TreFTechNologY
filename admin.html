@@ -58,6 +58,48 @@ tbody tr:hover{background:#fbfcfe}
 @media(max-width:560px){.welcome{padding:18px;min-height:115px}.welcome h2{font-size:19px}.welcome:after{left:2%;opacity:.18}.request-images-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.request-image-card img{height:105px}.login-card:before{margin:-22px -22px 20px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 
+
+/* ===== BLACK HOLOGRAPHIC AI / SATELLITE CONTROL ROOM ===== */
+:root{
+ --navy:#02070d;--navy2:#061722;--gold:#5cecff;--gold2:#b8fbff;
+ --ink:#e7fbff;--muted:#91aeb9;--line:rgba(86,226,255,.19);--paper:#030910;
+ --green:#51f2c2;--red:#ff7187;--shadow:0 18px 55px rgba(0,0,0,.42)
+}
+html{background:#02070d;scroll-behavior:smooth}
+body{position:relative;isolation:isolate;min-height:100vh;overflow-x:hidden;color:#e9fbff;background:
+ radial-gradient(ellipse at 50% -15%,rgba(0,203,255,.17),transparent 42%),
+ radial-gradient(ellipse at 4% 40%,rgba(0,120,180,.13),transparent 32%),
+ radial-gradient(ellipse at 98% 75%,rgba(0,255,224,.09),transparent 28%),#02070d}
+body:before,body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1}
+body:before{opacity:.32;background-image:linear-gradient(rgba(72,220,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(72,220,255,.12) 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(ellipse at center,#000 0%,transparent 78%)}
+body:after{opacity:.24;background:repeating-linear-gradient(128deg,transparent 0 115px,rgba(74,225,255,.2) 116px,transparent 118px,transparent 245px);mask-image:linear-gradient(90deg,#000,transparent 45%,#000)}
+.topbar{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(105deg,rgba(1,8,15,.98),rgba(3,25,38,.96) 55%,rgba(2,12,22,.98));border-bottom:1px solid #50eaff88;box-shadow:0 8px 35px #00cfff18}
+.topbar:before{content:"";position:absolute;z-index:-1;inset:-30%;opacity:.52;background:repeating-linear-gradient(0deg,transparent 0 31px,rgba(75,231,255,.15) 32px,transparent 33px),repeating-linear-gradient(90deg,transparent 0 47px,rgba(75,231,255,.11) 48px,transparent 49px);transform:perspective(450px) rotateX(58deg) scale(1.4);transform-origin:center top}
+.topbar:after{content:"";position:absolute;z-index:-1;width:260px;height:260px;left:9%;top:-205px;border:1px solid #55eaff88;border-radius:50%;box-shadow:0 0 22px #20dfff55,inset 0 0 22px #20dfff22,0 0 0 24px #28dfff0d,0 0 0 52px #28dfff09}
+.brand-mark{border:1px solid #5cecff;background:linear-gradient(145deg,#082b3b,#03111c);color:#a9faff;box-shadow:0 0 18px #16dfff55,inset 0 0 18px #16dfff22}
+.brand h1{color:#eaffff;text-shadow:0 0 16px #34dfff55}.brand p{color:#9ccbd5}
+.btn-gold{background:linear-gradient(115deg,#b9fbff,#39cde9 48%,#1399c1);color:#00131b;border:1px solid #a6f8ff;box-shadow:0 0 18px #19dfff3d;font-weight:900}
+.btn-outline{border:1px solid #54eaff88;color:#bdfaff;background:#05202caa}.btn-light{background:#09212d;color:#bdeff5;border:1px solid #3dcce455}.btn-danger{background:#35121b;color:#ffb7c2;border-color:#7f3445}
+.wrap{position:relative;z-index:1;max-width:1600px}
+.welcome{position:relative;isolation:isolate;overflow:hidden;color:#eaffff;background:linear-gradient(115deg,rgba(2,15,25,.97),rgba(3,34,49,.91) 55%,rgba(2,15,25,.97));border:1px solid #45dff477;box-shadow:0 0 34px #00cfff17,inset 0 0 35px #00cfff0a}
+.welcome:before{content:"";position:absolute;z-index:-1;left:4%;top:-125px;width:320px;height:320px;border:1px solid #5cecff99;border-radius:50%;box-shadow:0 0 26px #1bdfff55,inset 0 0 28px #1bdfff22,0 0 0 17px #39eaff10,0 0 0 38px #39eaff09,0 0 0 66px #39eaff06}
+.welcome:after{content:"AI  •  SATELLITE  •  SIGNAL";position:absolute;left:8%;bottom:13px;color:#66eaff55;font:700 10px/1.2 Arial,sans-serif;letter-spacing:3px;direction:ltr}
+.welcome h2{color:#efffff;text-shadow:0 0 18px #40dfff44}.welcome p{color:#a6cbd5}.live{background:#052c2c;color:#78ffe1;border:1px solid #3df0c566;box-shadow:0 0 16px #1affbd19}
+.stats{gap:14px}.stat,.panel,.account-card,.login-card,.modal-card{background:linear-gradient(145deg,rgba(5,21,32,.97),rgba(3,13,22,.98));border:1px solid rgba(75,221,255,.25);box-shadow:var(--shadow),inset 0 1px rgba(160,250,255,.035);color:#e8fbff}
+.stat{position:relative;overflow:hidden}.stat:before{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:linear-gradient(transparent,#52eaff,transparent);box-shadow:0 0 15px #36dfff}.stat-label,.stat-note{color:#91b3bf}.stat-value{color:#9af5ff;text-shadow:0 0 17px #1bdfff36}
+.panel{overflow:hidden}.tabs{background:#04131e;border-bottom:1px solid #42dff433}.tab{color:#9dbac4}.tab.active{background:linear-gradient(110deg,#0b5268,#087c98);color:#eaffff;box-shadow:0 0 18px #00cfff2c;border:1px solid #6deeff66}
+.toolbar h3,.section-title{color:#baf8ff}.toolbar{background:#04131e}.field,.status-select,.login-card input,.form-field input,.form-field select,.form-field textarea{background:#061722;color:#e7fbff;border:1px solid #2b6577}.field::placeholder,.login-card input::placeholder,.form-field input::placeholder,.form-field textarea::placeholder{color:#718f9b}.field:focus,.login-card input:focus,.form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:#53eaff;box-shadow:0 0 0 3px #27dfff1c}
+table{color:#e7fbff}th{background:#08202d;color:#aeeaf3;border-top-color:#164052}td{color:#d4eaf0;border-top-color:#153442}.name{color:#aef8ff}.sub{color:#7d9eaa}.empty{color:#91aeb9}
+.manage-btn,.profile-btn{background:#062532;color:#aef8ff;border-color:#39d9f4}.status-select{color:#dffaff}.s-new{background:#103b59;color:#a8e5ff}.s-inspecting{background:#403417;color:#ffe3a0}.s-repairing{background:#30214d;color:#d9c0ff}.s-ready{background:#0d4038;color:#8dffda}.s-delivered{background:#1a303a;color:#c0d5dd}.s-cancelled{background:#4a1d29;color:#ffb9c6}.u-normal{background:#142b35;color:#b3d0d9}.u-urgent{background:#48351b;color:#ffe0a0}.u-emergency{background:#4a1c28;color:#ffb9c6}
+.login-shell{position:relative}.login-card{position:relative;overflow:hidden}.login-card:before{content:"";display:block;height:3px;margin:-28px -28px 23px;background:linear-gradient(90deg,transparent,#4beaff,#b4fbff,#4beaff,transparent);box-shadow:0 0 18px #3ceaff}.login-card h2{color:#c6faff}.login-card p,.login-card label,.form-field label{color:#9bbbc5}.modal{background:rgba(0,5,10,.84);backdrop-filter:blur(12px)}.modal-card{border-color:#4de6ff66}.modal-head{background:linear-gradient(110deg,#03111d,#073044);border-bottom:1px solid #54eaff88}.modal-head h3{color:#d8fcff}.modal-head p{color:#8dbac7}.close-btn{border-color:#5cecff77;color:#c5faff;background:#0a2937}.modal-body{color:#e6faff}.info{background:#071c28;border:1px solid #286174;color:#c9eaf0}.account-card{background:linear-gradient(145deg,#071e2b,#04121d);border-color:#24576a}.account-card small{color:#8fb5c1}.account-card strong{color:#b5f7ff}.hint{color:#8eafb9}.notice.error{background:#421d28;color:#ffc0cb;border:1px solid #9d3c53}.notice.success{background:#0b3a34;color:#9effdf;border:1px solid #278c77}.foot{color:#6f929e}
+.request-images-box{margin:0 0 16px;padding:16px;border:1px solid #36d5ef66;border-radius:14px;background:linear-gradient(145deg,#061e2b,#04121d);box-shadow:inset 0 0 25px #0bdfff0b}
+.request-images-heading{color:#bdfaff}.request-images-heading small{color:#83aebc}.signal-dot{background:#69f5ff;box-shadow:0 0 0 5px #3de9ff20,0 0 18px #39eaff}
+.request-images-grid{grid-template-columns:repeat(2,minmax(0,190px));gap:13px}.request-image-card{border:1px solid #3eddf477;background:#061a26;box-shadow:0 0 18px #00d9ff16}.request-image-card img{height:145px;background:#07121b;object-fit:contain}.request-image-card span{color:#b9f7ff;background:#061a26}.request-image-card.image-load-failed img{display:none}.request-image-card.image-load-failed:before{content:"تعذر تحميل الصورة من التخزين";display:grid;place-items:center;min-height:100px;padding:12px;color:#ffadba;font-size:11px}.images-loading,.images-empty{color:#9bbdc7}.images-error{color:#ff9eae}
+@keyframes cyanPulse{0%,100%{filter:drop-shadow(0 0 2px #34eaff55)}50%{filter:drop-shadow(0 0 8px #34eaff88)}}
+.brand-mark svg{animation:cyanPulse 4s ease-in-out infinite}.btn,.tab,.manage-btn,.profile-btn,.request-image-card{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}.btn:hover,.manage-btn:hover,.profile-btn:hover{transform:translateY(-1px);box-shadow:0 0 18px #22dfff35}.request-image-card:hover{border-color:#a6faff;box-shadow:0 0 22px #20dfff44;transform:translateY(-2px)}
+@media(max-width:560px){.welcome:after{left:4%;font-size:8px;letter-spacing:1.5px}.request-images-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.request-image-card img{height:115px}}
+@media(prefers-reduced-motion:reduce){.brand-mark svg{animation:none}}
+
 </style></head>
 <body>
 <header class="topbar"><div class="brand"><div class="brand-mark" aria-label="شعار المحترف تكنولوجي">
@@ -112,20 +154,40 @@ function showCustomerRequests(id){const c=state.customers.find(x=>x.id===id);if(
 let editingRequestId=null;
 async function loadRequestImages(requestId){
  const host=$('requestImages');
- host.innerHTML='<div class="images-loading">جارٍ تحميل الصور بأمان...</div>';
+ if(!host)return;
+ host.innerHTML='<div class="images-loading">جارٍ الاتصال الآمن وتحميل صور الطلب...</div>';
  try{
-  const {data,error}=await db.functions.invoke('get-maintenance-request-images',{body:{request_id:requestId}});
-  if(error)throw error;
-  const images=Array.isArray(data?.images)?data.images:[];
-  if(!images.length){host.innerHTML='<div class="images-empty">لا توجد صور مرفقة بهذا الطلب.</div>';return}
-  host.innerHTML=images.map((img,index)=>{
-   const url=String(img.signed_url||img.signedUrl||img.url||'');
-   if(!url)return '';
-   return `<a class="request-image-card" href="${esc(url)}" target="_blank" rel="noopener noreferrer"><img src="${esc(url)}" alt="صورة الجهاز ${index+1}" loading="lazy"><span>الصورة ${index+1} — فتح بالحجم الكامل ↗</span></a>`;
-  }).join('')||'<div class="images-empty">لم يتم العثور على روابط صور صالحة.</div>';
+  // Explicitly attach the current administrator session to the Edge Function request.
+  const {data:sessionData,error:sessionError}=await db.auth.getSession();
+  if(sessionError)throw new Error('تعذر قراءة جلسة المدير: '+sessionError.message);
+  const accessToken=sessionData?.session?.access_token;
+  if(!accessToken)throw new Error('جلسة المدير غير موجودة أو انتهت. سجّل الدخول من جديد ثم حاول فتح الصور.');
+  const {data,error}=await db.functions.invoke('get-maintenance-request-images',{
+   body:{request_id:requestId},
+   headers:{Authorization:'Bearer '+accessToken}
+  });
+  if(error){
+   let detail=error.message||'فشل الاتصال بوظيفة الصور';
+   try{if(error.context&&typeof error.context.json==='function'){const body=await error.context.json();detail=body.error||body.message||body.msg||detail}}catch(_){ }
+   throw new Error(detail);
+  }
+  // Accept the common response wrappers without assuming a single casing convention.
+  const payload=data?.data||data?.result||data;
+  const images=Array.isArray(payload?.images)?payload.images:(Array.isArray(payload)?payload:[]);
+  if(!images.length){host.innerHTML='<div class="images-empty">لا توجد صور مرفقة بهذا الطلب، أو أن وظيفة الصور لم تُرجع قائمة صور.</div>';return}
+  const cards=images.map((img,index)=>{
+   let raw=img?.signed_url||img?.signedUrl||img?.signedURL||img?.url||img?.data?.signedUrl||img?.data?.signedURL||'';
+   let url=String(raw||'').trim();
+   if(url.startsWith('/object/'))url=SUPABASE_URL+'/storage/v1'+url;
+   else if(url.startsWith('/storage/v1/'))url=SUPABASE_URL+url;
+   if(!/^https:\/\//i.test(url))return '';
+   const label=Number(img?.image_number)||index+1;
+   return `<a class="request-image-card" href="${esc(url)}" target="_blank" rel="noopener noreferrer"><img src="${esc(url)}" alt="صورة الجهاز ${label}" loading="eager" referrerpolicy="no-referrer" onerror="this.closest('a').classList.add('image-load-failed');this.alt='تعذر عرض الصورة'"/><span>الصورة ${label} — فتح بالحجم الكامل ↗</span></a>`;
+  }).join('');
+  host.innerHTML=cards||'<div class="images-error">وصلت بيانات الصور لكن لم يصل رابط معاينة صالح. راجع استجابة وظيفة get-maintenance-request-images.</div>';
  }catch(err){
   console.error('Request image loading failed:',err);
-  host.innerHTML='<div class="images-error">تعذر تحميل الصور. تأكد من نشر وظيفة عرض الصور وتفعيل التحقق من جلسة المدير، ثم أعد فتح تفاصيل الطلب.</div>';
+  host.innerHTML='<div class="images-error">تعذر تحميل الصور: '+esc(err?.message||'خطأ غير معروف')+'<br><small>تأكد من أن وظيفة get-maintenance-request-images منشورة، وأن Verify JWT مفعّل، وأن حساب المدير ما زال مسجل الدخول.</small></div>';
  }
 }
 function openRequestEditor(id){const r=state.requests.find(x=>x.id===id);if(!r)return;editingRequestId=id;const c=r.customers||{};$('requestSummary').innerHTML=`<b>العميل:</b> ${esc(c.full_name||'—')} | <b>الهاتف:</b> ${esc(c.phone||'—')}<br><b>الجهاز:</b> ${esc(r.device_type||'—')} | <b>العطل:</b> ${esc(r.fault_type||'—')}<br><b>تاريخ الطلب:</b> ${date(r.created_at)}`;$('repairCost').value=r.repair_cost??'';$('partsUsed').value=r.parts_used||'';$('technicianNotes').value=r.technician_notes||'';const p=state.payments.find(x=>x.maintenance_request_id===id);$('requestPaymentArea').innerHTML=p?`<b>تم تحصيل:</b> ${money(p.amount)} — ${PAYMENT[p.payment_method]||p.payment_method} — ${date(p.paid_at)}`:'لم يتم تسجيل تحصيل لهذا الطلب بعد.';$('requestAlert').textContent='';$('requestModal').classList.remove('hidden');loadRequestImages(id)}
