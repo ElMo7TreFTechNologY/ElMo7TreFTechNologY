@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#030812">
+<title>ELMO7TREF TECHNOLOGY — THE NEXT REALITY</title>
+<style>
+:root{--cyan:#72efff;--blue:#1689b9;--gold:#d6b778;--ink:#030812;--panel:rgba(5,17,31,.78)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--ink);color:#eafaff;font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2px solid #fff;outline-offset:4px}
+#world{position:fixed;inset:0;width:100%;height:100%;display:block}
+.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 24%,rgba(0,0,0,.28) 70%,rgba(0,0,0,.78) 120%);z-index:2}
+.grain{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.055;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+.topbar{position:fixed;z-index:8;top:0;left:0;right:0;padding:22px clamp(16px,4vw,58px);display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.brand{pointer-events:auto;display:flex;align-items:center;gap:12px;text-shadow:0 2px 18px #000}
+.brand-mark{width:42px;height:42px;border:1px solid #77eaffaa;border-radius:13px;display:grid;place-items:center;color:var(--cyan);font-weight:900;font-size:20px;box-shadow:0 0 25px #16bde633,inset 0 0 18px #16bde622;transform:rotate(-8deg)}
+.brand small{display:block;color:#8ab5c8;font-size:9px;letter-spacing:3px;direction:ltr;text-align:right}.brand strong{font-size:15px;letter-spacing:1px}
+.top-actions{display:flex;gap:9px;pointer-events:auto}
+.ghost{border:1px solid #8adff455;background:#04111caa;backdrop-filter:blur(14px);border-radius:999px;padding:10px 14px;font-size:12px;color:#c9f5ff;transition:.25s}
+.ghost:hover{border-color:var(--cyan);box-shadow:0 0 22px #31cfff33}
+.hud{position:fixed;z-index:7;left:clamp(16px,4vw,58px);top:50%;transform:translateY(-50%);display:grid;gap:10px}
+.hud button{width:43px;height:43px;border-radius:50%;border:1px solid #79d9ed44;background:#04111dbb;backdrop-filter:blur(12px);color:#9dcbd9;font-size:12px;transition:.25s}
+.hud button.active,.hud button:hover{border-color:var(--cyan);color:white;box-shadow:0 0 22px #25cfff55;background:#0b3146}
+.hud button span{position:absolute;left:54px;white-space:nowrap;opacity:0;transform:translateX(-6px);transition:.2s;background:#04111ddd;padding:8px 11px;border:1px solid #4bc9e355;border-radius:8px;pointer-events:none}
+.hud button:hover span{opacity:1;transform:none}
+.center-ui{position:fixed;z-index:6;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;text-align:center;padding:90px 20px 120px}
+.hero{max-width:900px;pointer-events:auto;text-shadow:0 4px 24px #000}
+.kicker{font-size:10px;letter-spacing:5px;color:#8ceeff;direction:ltr;margin-bottom:17px}
+h1{font-size:clamp(35px,7vw,86px);line-height:1.02;margin:0;font-weight:800;letter-spacing:-2px}
+h1 em{font-style:normal;color:#9af3ff;text-shadow:0 0 28px #32d5ff77}
+.subtitle{font-size:clamp(13px,1.7vw,17px);line-height:1.9;color:#c3dbe5;max-width:650px;margin:20px auto 0}
+.cta-row{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:30px}
+.primary{border:1px solid #a0f7ff;background:linear-gradient(120deg,#0d7899,#12425d 55%,#17304a);border-radius:999px;padding:14px 25px;font-weight:700;box-shadow:0 0 28px #13bce944,inset 0 0 15px #8ff8ff22;transition:.25s}
+.primary:hover{transform:translateY(-3px);box-shadow:0 0 42px #13bce977}
+.secondary{border:1px solid #9bc8d755;background:#061321bb;border-radius:999px;padding:14px 22px;color:#d4edf5;backdrop-filter:blur(10px)}
+.bottom-hud{position:fixed;z-index:7;bottom:0;left:0;right:0;padding:20px clamp(16px,4vw,58px) max(20px,env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:end;gap:20px;pointer-events:none}
+.location{pointer-events:auto;max-width:420px;text-shadow:0 2px 16px #000}
+.location .eyebrow{font-size:9px;letter-spacing:3px;color:#83dff0;direction:ltr;text-align:right}
+.location h2{margin:7px 0 5px;font-size:clamp(17px,2vw,24px)}
+.location p{margin:0;color:#afc9d5;font-size:12px;line-height:1.7}
+.scrollhint{font-size:10px;letter-spacing:2px;color:#a8d5e2;direction:ltr;pointer-events:none}
+.panel{position:fixed;z-index:10;inset:0;display:none;align-items:center;justify-content:center;padding:20px;background:#010711b8;backdrop-filter:blur(13px)}
+.panel.open{display:flex}
+.panel-card{width:min(620px,100%);border:1px solid #58d8ee66;border-radius:22px;background:linear-gradient(145deg,#0b2435f5,#030b16f7);padding:clamp(22px,4vw,38px);box-shadow:0 25px 100px #000b,0 0 55px #13bde322;position:relative}
+.close{position:absolute;left:16px;top:15px;width:36px;height:36px;border-radius:50%;border:1px solid #7bd8e955;background:#071521;color:#dffaff}
+.panel-kicker{font-size:10px;letter-spacing:3px;color:#85e9fa;direction:ltr}
+.panel-card h3{font-size:27px;margin:12px 0}
+.panel-card p{color:#b8d1dc;line-height:1.9;font-size:14px}
+.service-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.service-list button{border:1px solid #4b9eb477;background:#0a2638;border-radius:999px;padding:9px 13px;font-size:12px}
+.service-list button:hover{border-color:#a0f7ff;background:#10445c}
+.toast{position:fixed;z-index:12;bottom:92px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;border:1px solid #66dff277;background:#061a29ed;padding:11px 16px;border-radius:12px;font-size:12px;transition:.3s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+#loader{position:fixed;z-index:20;inset:0;background:#020711;display:grid;place-items:center;transition:opacity 1s}
+.loader-inner{text-align:center}.loader-orb{width:64px;height:64px;border-radius:50%;margin:0 auto 22px;background:radial-gradient(circle at 35% 30%,white,#5beaff 15%,#0a608c 48%,#031023 72%);box-shadow:0 0 35px #22cfff,0 0 90px #078acb;animation:orb 1.8s ease-in-out infinite alternate}
+.loader-inner small{letter-spacing:4px;color:#8cecff;font-size:9px;direction:ltr}
+@keyframes orb{to{transform:scale(1.15);filter:brightness(1.4)}}
+@media(max-width:650px){.topbar{padding:14px}.brand-mark{width:35px;height:35px}.brand strong{font-size:12px}.top-actions .ghost{padding:8px 10px;font-size:10px}.hud{left:10px;gap:7px}.hud button{width:36px;height:36px}.center-ui{padding:100px 45px 135px}.subtitle{font-size:13px}.bottom-hud{padding:14px 15px 20px}.scrollhint{display:none}.location{max-width:80%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<canvas id="world" aria-label="مشهد عالم المحترف ثلاثي الأبعاد"></canvas>
+<div class="vignette"></div><div class="grain"></div>
+<div id="loader"><div class="loader-inner"><div class="loader-orb"></div><small>INITIALIZING THE NEXT REALITY</small></div></div>
+<header class="topbar">
+ <div class="brand"><div class="brand-mark">م</div><div><small>ELMO7TREF TECHNOLOGY</small><strong>عالم المحترف</strong></div></div>
+ <div class="top-actions"><button class="ghost" id="soundToggle">♫ الصوت: مغلق</button><button class="ghost" id="aboutBtn">عن العالم</button></div>
+</header>
+<nav class="hud" aria-label="مناطق العالم">
+ <button class="active" data-zone="home">01<span>المشهد الرئيسي</span></button>
+ <button data-zone="engineering">02<span>الهندسة والصيانة</span></button>
+ <button data-zone="innovation">03<span>الابتكار الرقمي</span></button>
+ <button data-zone="enterprise">04<span>عالم الشركات</span></button>
+ <button data-zone="entertainment">05<span>الترفيه والاستقبال</span></button>
+</nav>
+<main class="center-ui"><section class="hero">
+ <div class="kicker" id="kicker">A NEW DIGITAL REALITY</div>
+ <h1 id="headline">نحو <em>المستقبل</em><br>بلا حدود</h1>
+ <p class="subtitle" id="subtitle">ادخل عالمًا تلتقي فيه الهندسة بالتقنية والخيال بالحلول الحقيقية. اكتشف عوالم المحترف تكنولوجي من منظور مختلف.</p>
+ <div class="cta-row"><button class="primary" id="exploreBtn">ابدأ الرحلة داخل العالم</button><button class="secondary" id="discoverBtn">اكتشف المناطق</button></div>
+</section></main>
+<footer class="bottom-hud"><div class="location"><div class="eyebrow" id="zoneCode">WORLD / 00</div><h2 id="zoneTitle">بوابة المستقبل</h2><p id="zoneDesc">مدينة رقمية تستعد لاستقبالك. اختر منطقة من القائمة أو ابدأ رحلتك.</p></div><div class="scrollhint">INTERACTIVE EXPERIENCE · 3D WORLD</div></footer>
+<div class="panel" id="infoPanel" role="dialog" aria-modal="true" aria-labelledby="panelTitle"><div class="panel-card"><button class="close" id="closePanel" aria-label="إغلاق">×</button><div class="panel-kicker" id="panelKicker">DISCOVER THE WORLD</div><h3 id="panelTitle">منطقة الهندسة والصيانة</h3><p id="panelText"></p><div class="service-list" id="serviceList"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const $=s=>document.querySelector(s);
+const canvas=$('#world'), reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer,scene,camera,clock,worldGroup,stars,cityGroup,portalGroup,mouse={x:0,y:0},target={x:0,y:0},current='home',audioCtx=null,soundOn=false,animating=true;
+const zones={
+ home:{code:'WORLD / 00',title:'بوابة المستقبل',desc:'مدينة رقمية تستعد لاستقبالك. اختر منطقة من القائمة أو ابدأ رحلتك.',headline:'نحو <em>المستقبل</em><br>بلا حدود',kicker:'A NEW DIGITAL REALITY',subtitle:'ادخل عالمًا تلتقي فيه الهندسة بالتقنية والخيال بالحلول الحقيقية. اكتشف عوالم المحترف تكنولوجي من منظور مختلف.',color:0x25cfff,services:[]},
+ engineering:{code:'SECTOR / 01',title:'منطقة الهندسة والصيانة',desc:'مختبرات ذكية وخطوط إنتاج رقمية لإعادة الأجهزة إلى أفضل أداء.',headline:'هندسة <em>الأداء</em><br>من جديد',kicker:'ENGINEERING & MAINTENANCE',subtitle:'من صيانة الكمبيوتر واللابتوب إلى الإصلاح والترقية والدعم الفني، تبدأ الحلول من تشخيص دقيق.',color:0x49dfff,services:['صيانة الكمبيوتر واللابتوب','الإصلاح والترقية','الدعم الفني']},
+ innovation:{code:'SECTOR / 02',title:'منطقة الابتكار الرقمي',desc:'مساحة للحلول الرقمية والبرمجيات والذكاء الاصطناعي.',headline:'ما بعد <em>حدود</em><br>التقنية',kicker:'DIGITAL INNOVATION',subtitle:'حلول رقمية وأفكار ذكية. المساعد الذكي قيد التجهيز ولن نعرضه كخدمة عاملة قبل إطلاقه.',color:0xb58aff,services:['الذكاء الاصطناعي والحلول الرقمية','السوفت وير وملفات القنوات']},
+ enterprise:{code:'SECTOR / 03',title:'منطقة الأعمال والشركات',desc:'بنية تقنية موثوقة لدعم بيئات العمل وخدمات الصيانة المؤسسية.',headline:'قوة <em>تشغّل</em><br>الأعمال',kicker:'ENTERPRISE SYSTEMS',subtitle:'حلول دعم وصيانة مصممة للشركات، مع رؤية واضحة لاستمرارية العمل.',color:0xe2c17a,services:['عقود صيانة الشركات','الدعم الفني']},
+ entertainment:{code:'SECTOR / 04',title:'منطقة الترفيه والاستقبال',desc:'تقنيات العرض والاستقبال والصورة والإشارة في عالم واحد.',headline:'الصورة <em>أوضح</em><br>والإشارة أقوى',kicker:'DISPLAY & SIGNAL SYSTEMS',subtitle:'خدمات صيانة الشاشات والرسيفرات وتركيب وضبط الدش.',color:0x65e9ce,services:['صيانة الرسيفرات','صيانة الشاشات','تركيب وضبط الدش']}
+};
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+function play(kind='select'){
+ if(!soundOn)return;
+ try{audioCtx=audioCtx||new AudioContext();if(audioCtx.state==='suspended')audioCtx.resume();const now=audioCtx.currentTime;
+ const presets={home:[110,220,'sine',.5],engineering:[330,495,'triangle',.22],innovation:[660,990,'sine',.3],enterprise:[174,261,'sawtooth',.3],entertainment:[440,587,'triangle',.2],enter:[82,164,'sine',.8],select:[520,780,'sine',.16],close:[390,260,'triangle',.16]};
+ const p=presets[kind]||presets.select;for(let i=0;i<2;i++){const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=p[2];o.frequency.setValueAtTime(p[i],now);o.frequency.exponentialRampToValueAtTime(p[i]*1.15,now+p[3]);g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(.045/(i+1),now+.025);g.gain.exponentialRampToValueAtTime(.0001,now+p[3]+.08);o.connect(g);g.connect(audioCtx.destination);o.start(now);o.stop(now+p[3]+.1)}}
+ catch(e){console.warn('Audio unavailable',e)}
+}
+function init(){
+ scene=new THREE.Scene();scene.background=new THREE.Color(0x030812);scene.fog=new THREE.FogExp2(0x061425,.018);
+ camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,500);camera.position.set(0,10,35);
+ renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;
+ clock=new THREE.Clock();worldGroup=new THREE.Group();scene.add(worldGroup);
+ scene.add(new THREE.AmbientLight(0x8bbbd4,.65));const key=new THREE.PointLight(0x35cfff,180,100);key.position.set(0,15,4);scene.add(key);const rim=new THREE.PointLight(0x8c58ff,100,90);rim.position.set(-25,8,-20);scene.add(rim);
+ buildWorld();window.addEventListener('resize',resize);window.addEventListener('pointermove',e=>{target.x=(e.clientX/innerWidth-.5)*2;target.y=(e.clientY/innerHeight-.5)*2});
+ const loader=$('#loader');setTimeout(()=>{loader.style.opacity='0';setTimeout(()=>loader.remove(),1000)},700);animate();
+}
+function buildWorld(){
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(240,240,1,1),new THREE.MeshStandardMaterial({color:0x071522,metalness:.7,roughness:.42,emissive:0x031323}));floor.rotation.x=-Math.PI/2;floor.position.y=-1;worldGroup.add(floor);
+ const grid=new THREE.GridHelper(240,90,0x1a91b7,0x10334a);grid.position.y=-.94;worldGroup.add(grid);
+ cityGroup=new THREE.Group();worldGroup.add(cityGroup);
+ const matA=new THREE.MeshStandardMaterial({color:0x102b42,metalness:.8,roughness:.25,emissive:0x061c32});
+ const windowMat=new THREE.MeshBasicMaterial({color:0x45dfff});
+ for(let i=0;i<95;i++){const h=THREE.MathUtils.randFloat(3,19),w=THREE.MathUtils.randFloat(1.2,3.8),d=THREE.MathUtils.randFloat(1.2,3.5);const a=(i/95)*Math.PI*2,r=THREE.MathUtils.randFloat(18,58);const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),matA.clone());b.position.set(Math.cos(a)*r,h/2-1,Math.sin(a)*r-12);b.rotation.y=THREE.MathUtils.randFloat(-.2,.2);cityGroup.add(b);
+ for(let j=0;j<Math.min(5,Math.floor(h/3));j++){const win=new THREE.Mesh(new THREE.BoxGeometry(w*.72,.07,.04),windowMat);win.position.set(b.position.x,b.position.y-h/2+1+j*2,b.position.z+d/2+.025);cityGroup.add(win)}
+ }
+ // Landmark towers, layered spires
+ for(let i=0;i<7;i++){const a=i/7*Math.PI*2,r=12;const geo=new THREE.CylinderGeometry(.25,1.8,THREE.MathUtils.randFloat(14,24),6,1);const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0x164a68,metalness:.8,roughness:.2,emissive:0x06334a}));m.position.set(Math.cos(a)*r,7,Math.sin(a)*r-7);cityGroup.add(m)}
+ portalGroup=new THREE.Group();portalGroup.position.set(0,5,-10);worldGroup.add(portalGroup);
+ const ringMat=new THREE.MeshStandardMaterial({color:0x65eaff,emissive:0x168dbb,emissiveIntensity:2,metalness:.6,roughness:.2});
+ for(let i=0;i<3;i++){const ring=new THREE.Mesh(new THREE.TorusGeometry(5+i*1.25,.08,8,120),ringMat);ring.rotation.x=Math.PI/2+(i*.18);ring.rotation.y=i*.3;portalGroup.add(ring)}
+ const core=new THREE.Mesh(new THREE.IcosahedronGeometry(2.4,2),new THREE.MeshStandardMaterial({color:0x1d7599,metalness:.75,roughness:.18,emissive:0x0c8dbb,emissiveIntensity:1.8,wireframe:false}));portalGroup.add(core);
+ const wire=new THREE.Mesh(new THREE.IcosahedronGeometry(3,1),new THREE.MeshBasicMaterial({color:0x9df6ff,wireframe:true,transparent:true,opacity:.35}));portalGroup.add(wire);
+ // particle field
+ const count=2200,positions=new Float32Array(count*3);for(let i=0;i<count;i++){positions[i*3]=THREE.MathUtils.randFloatSpread(180);positions[i*3+1]=THREE.MathUtils.randFloat(0,75);positions[i*3+2]=THREE.MathUtils.randFloat(-120,45)}
+ const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(positions,3));stars=new THREE.Points(geo,new THREE.PointsMaterial({color:0x91eaff,size:.12,transparent:true,opacity:.8}));scene.add(stars);
+ // floating luminous route lines
+ for(let i=0;i<12;i++){const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(-45+i*7,0,-25),new THREE.Vector3(-20+i*4,2,-35),new THREE.Vector3(0,1,-20),new THREE.Vector3(25-i*3,0,-32)]);const line=new THREE.Mesh(new THREE.TubeGeometry(curve,50,.025,5,false),new THREE.MeshBasicMaterial({color:i%2?0x2b9ac7:0x4deaff,transparent:true,opacity:.45}));worldGroup.add(line)}
+}
+function resize(){if(!renderer)return;camera.aspect=innerWidth/innerHeight;camera.fov=innerWidth<650?66:55;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2))}
+function animate(){if(!animating)return;requestAnimationFrame(animate);const t=clock.getElapsedTime();target.x*=.985;target.y*=.985;camera.position.x+=(target.x*2.8-camera.position.x)*.018;camera.position.y+=(10-target.y*1.8-camera.position.y)*.018;camera.lookAt(0,5,-12);portalGroup.rotation.y=t*.12;portalGroup.children[0].rotation.z=t*.12;portalGroup.children[1].rotation.z=-t*.09;portalGroup.children[2].rotation.y=t*.25;cityGroup.rotation.y=Math.sin(t*.045)*.025;stars.rotation.y=t*.003;renderer.render(scene,camera)}
+function setZone(id){const z=zones[id];if(!z)return;current=id;document.querySelectorAll('[data-zone]').forEach(b=>b.classList.toggle('active',b.dataset.zone===id));$('#zoneCode').textContent=z.code;$('#zoneTitle').textContent=z.title;$('#zoneDesc').textContent=z.desc;$('#headline').innerHTML=z.headline;$('#kicker').textContent=z.kicker;$('#subtitle').textContent=z.subtitle;const c=new THREE.Color(z.color);scene.fog.color.copy(c).lerp(new THREE.Color(0x030812),.87);scene.background.copy(scene.fog.color);play(id);toast('تم الانتقال إلى '+z.title)}
+function openZone(id){setZone(id);const z=zones[id];if(!z.services.length){$('#panelKicker').textContent='WELCOME TO THE NEXT REALITY';$('#panelTitle').textContent='عالم المحترف تكنولوجي';$('#panelText').textContent='هذه تجربة استكشافية مستقلة. اختر منطقة من القائمة لتتعرف على مجالات الخدمات.';$('#serviceList').innerHTML='';Object.keys(zones).filter(k=>k!=='home').forEach(k=>addServiceButton(k,zones[k].title));}
+ else{$('#panelKicker').textContent=z.code;$('#panelTitle').textContent=z.title;$('#panelText').textContent=z.desc;$('#serviceList').innerHTML='';z.services.forEach(s=>{const b=document.createElement('button');b.textContent=s;b.addEventListener('click',()=>{play('select');$('#panelText').textContent=s+' — خدمة ضمن منظومة المحترف تكنولوجي. هذه الصفحة الاستعراضية لا ترسل طلبًا فعليًا.';toast('تم اختيار '+s)});$('#serviceList').appendChild(b)})}
+ $('#infoPanel').classList.add('open');play('enter')}
+function addServiceButton(id,label){const b=document.createElement('button');b.textContent=label;b.addEventListener('click',()=>openZone(id));$('#serviceList').appendChild(b)}
+document.querySelectorAll('[data-zone]').forEach(b=>b.addEventListener('click',()=>setZone(b.dataset.zone)));
+$('#exploreBtn').addEventListener('click',()=>openZone(current==='home'?'engineering':current));
+$('#discoverBtn').addEventListener('click',()=>openZone('home'));
+$('#aboutBtn').addEventListener('click',()=>{ $('#panelKicker').textContent='ABOUT THE EXPERIENCE';$('#panelTitle').textContent='عالم المحترف تكنولوجي';$('#panelText').textContent='تجربة ثلاثية الأبعاد مستقلة لاستكشاف هوية المحترف تكنولوجي وخدماته. لا توجد أي صلاحيات إدارية أو بيانات عملاء في هذه الصفحة.';$('#serviceList').innerHTML='';$('#infoPanel').classList.add('open');play('select')});
+$('#closePanel').addEventListener('click',()=>{$('#infoPanel').classList.remove('open');play('close')});
+$('#infoPanel').addEventListener('click',e=>{if(e.target.id==='infoPanel'){$('#infoPanel').classList.remove('open');play('close')}});
+$('#soundToggle').addEventListener('click',async e=>{soundOn=!soundOn;e.currentTarget.textContent=soundOn?'♫ الصوت: يعمل':'♫ الصوت: مغلق';if(soundOn){play('enter')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#infoPanel').classList.remove('open')});
+try{init()}catch(e){console.error(e);$('#loader').innerHTML='<div class="loader-inner"><h2>تعذر تشغيل المشهد ثلاثي الأبعاد</h2><p style="color:#abc">تأكد من اتصال الإنترنت ودعم WebGL في المتصفح.</p></div>'}
+</script>
+</body></html>
